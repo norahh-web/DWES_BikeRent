@@ -38,4 +38,12 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/panel', [AdminController::class, 'index'])->name('admin.panel');
 });
 
+Route::get('/contenido-exclusivo', function () {
+    return 'Bienvenido';
+})->middleware('edad.minima');
+
+Route::get('/acceso-denegado', function () {
+    return 'Acceso denegado: debes ser mayor de edad.';
+});
+
 require __DIR__.'/auth.php';
