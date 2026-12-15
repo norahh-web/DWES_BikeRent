@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BikeController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ProfileController;
@@ -31,6 +32,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/my-bookings', [BookingController::class, 'index'])->name('bookings.index');
     Route::get('/my-bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
     Route::patch('/my-bookings/{booking}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
+});
+
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/admin/panel', [AdminController::class, 'index'])->name('admin.panel');
 });
 
 require __DIR__.'/auth.php';
